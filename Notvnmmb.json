@@ -6367,7 +6367,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -8210,7 +8210,7 @@
               "port": 5443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -8357,7 +8357,7 @@
               "port": 7443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -8496,10 +8496,10 @@
           "vnext": [
             {
               "address": "keshyou.mcufa.pro",
-              "port": 9441,
+              "port": 9442,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -8638,10 +8638,10 @@
           "vnext": [
             {
               "address": "keshyou.mcufa.pro",
-              "port": 9442,
+              "port": 9445,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -8780,10 +8780,10 @@
           "vnext": [
             {
               "address": "keshyou.mcufa.pro",
-              "port": 9443,
+              "port": 9444,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -8922,10 +8922,10 @@
           "vnext": [
             {
               "address": "keshyou.mcufa.pro",
-              "port": 9444,
+              "port": 9447,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -8994,6 +8994,290 @@
         }
       }
     ],
-    "remarks": "🇩🇪 Обход 6"
+    "remarks": "🇳🇱 Обход 6"
+  },
+  {
+    "dns": {
+      "servers": [
+        "1.1.1.1",
+        "1.0.0.1"
+      ],
+      "queryStrategy": "UseIP"
+    },
+    "routing": {
+      "rules": [
+        {
+          "type": "field",
+          "protocol": [
+            "bittorrent"
+          ],
+          "outboundTag": "block"
+        }
+      ],
+      "domainMatcher": "hybrid",
+      "domainStrategy": "IPIfNonMatch"
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "port": 10808,
+        "listen": "127.0.0.1",
+        "protocol": "socks",
+        "settings": {
+          "udp": true,
+          "auth": "noauth"
+        },
+        "sniffing": {
+          "enabled": true,
+          "routeOnly": false,
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ]
+        }
+      },
+      {
+        "tag": "http",
+        "port": 10809,
+        "listen": "127.0.0.1",
+        "protocol": "http",
+        "settings": {
+          "allowTransparent": false
+        },
+        "sniffing": {
+          "enabled": true,
+          "routeOnly": false,
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ]
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "keshyou.mcufa.pro",
+              "port": 9445,
+              "users": [
+                {
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "keshyou.mcufa.pro",
+            "publicKey": "-P8DgKISSG4jnLuj6ihZDqZs1_zt-juBrhVhTylHiAo",
+            "fingerprint": "firefox"
+          },
+          "finalmask": {
+            "tcp": [
+              {
+                "type": "fragment",
+                "settings": {
+                  "length": "10-20",
+                  "packets": "tlshello",
+                  "interval": "10-20"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      },
+      {
+        "tag": "block",
+        "protocol": "blackhole"
+      },
+      {
+        "tag": "dns-out",
+        "protocol": "dns"
+      },
+      {
+        "tag": "FRAGMENT",
+        "protocol": "freedom",
+        "settings": {
+          "fragment": {
+            "length": "1-1",
+            "packets": "tlshello",
+            "interval": "0"
+          }
+        },
+        "streamSettings": {
+          "sockopt": {
+            "customSockopt": [
+              {
+                "opt": "1",
+                "type": "int",
+                "value": "1"
+              }
+            ],
+            "tcpUserTimeout": 10000,
+            "tcpKeepAliveIdle": 300,
+            "tcpKeepAliveInterval": 60
+          }
+        }
+      }
+    ],
+    "remarks": "🇩🇪 Обход 7"
+  },
+  {
+    "dns": {
+      "servers": [
+        "1.1.1.1",
+        "1.0.0.1"
+      ],
+      "queryStrategy": "UseIP"
+    },
+    "routing": {
+      "rules": [
+        {
+          "type": "field",
+          "protocol": [
+            "bittorrent"
+          ],
+          "outboundTag": "block"
+        }
+      ],
+      "domainMatcher": "hybrid",
+      "domainStrategy": "IPIfNonMatch"
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "port": 10808,
+        "listen": "127.0.0.1",
+        "protocol": "socks",
+        "settings": {
+          "udp": true,
+          "auth": "noauth"
+        },
+        "sniffing": {
+          "enabled": true,
+          "routeOnly": false,
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ]
+        }
+      },
+      {
+        "tag": "http",
+        "port": 10809,
+        "listen": "127.0.0.1",
+        "protocol": "http",
+        "settings": {
+          "allowTransparent": false
+        },
+        "sniffing": {
+          "enabled": true,
+          "routeOnly": false,
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ]
+        }
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "proxy",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "keshyou.mcufa.pro",
+              "port": 9446,
+              "users": [
+                {
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "keshyou.mcufa.pro",
+            "publicKey": "-P8DgKISSG4jnLuj6ihZDqZs1_zt-juBrhVhTylHiAo",
+            "fingerprint": "firefox"
+          },
+          "finalmask": {
+            "tcp": [
+              {
+                "type": "fragment",
+                "settings": {
+                  "length": "10-20",
+                  "packets": "tlshello",
+                  "interval": "10-20"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      },
+      {
+        "tag": "block",
+        "protocol": "blackhole"
+      },
+      {
+        "tag": "dns-out",
+        "protocol": "dns"
+      },
+      {
+        "tag": "FRAGMENT",
+        "protocol": "freedom",
+        "settings": {
+          "fragment": {
+            "length": "1-1",
+            "packets": "tlshello",
+            "interval": "0"
+          }
+        },
+        "streamSettings": {
+          "sockopt": {
+            "customSockopt": [
+              {
+                "opt": "1",
+                "type": "int",
+                "value": "1"
+              }
+            ],
+            "tcpUserTimeout": 10000,
+            "tcpKeepAliveIdle": 300,
+            "tcpKeepAliveInterval": 60
+          }
+        }
+      }
+    ],
+    "remarks": "🇩🇪 Обход 8"
   }
 ]
