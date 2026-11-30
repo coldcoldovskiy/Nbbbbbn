@@ -41,10 +41,10 @@
         {
           "tag": "Super_Balancer",
           "selector": [
-            "proxy-a1",
-            "proxy-a2",
-            "proxy-a3",
-            "proxy-a4",
+            "vpn-1",
+            "vpn-2",
+            "vpn-3",
+            "vpn-4",
             "proxy",
             "proxy-2",
             "proxy-3",
@@ -122,16 +122,16 @@
     ],
     "outbounds": [
       {
-        "tag": "proxy-a1",
+        "tag": "vpn-1",
         "protocol": "vless",
         "settings": {
           "vnext": [
             {
-              "address": "31.56.185.24",
-              "port": 47010,
+              "address": "nids1.mcufa.pro",
+              "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -144,7 +144,7 @@
           "tcpSettings": {},
           "security": "reality",
           "realitySettings": {
-            "serverName": "on.mcufa.pro",
+            "serverName": "nids1.mcufa.pro",
             "publicKey": "-P8DgKISSG4jnLuj6ihZDqZs1_zt-juBrhVhTylHiAo",
             "fingerprint": "firefox"
           },
@@ -163,7 +163,7 @@
         }
       },
       {
-        "tag": "proxy-a2",
+        "tag": "vpn-2",
         "protocol": "vless",
         "settings": {
           "vnext": [
@@ -172,7 +172,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -204,7 +204,7 @@
         }
       },
       {
-        "tag": "proxy-a3",
+        "tag": "vpn-3",
         "protocol": "vless",
         "settings": {
           "vnext": [
@@ -213,7 +213,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -245,7 +245,7 @@
         }
       },
       {
-        "tag": "proxy-a4",
+        "tag": "vpn-4",
         "protocol": "vless",
         "settings": {
           "vnext": [
@@ -254,7 +254,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -295,7 +295,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -338,7 +338,7 @@
           "network": "hysteria",
           "hysteriaSettings": {
             "version": 2,
-            "auth": "af5171a0-0b20-4aea-adcd-f13e8217ae28"
+            "auth": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375"
           },
           "security": "tls",
           "tlsSettings": {
@@ -373,7 +373,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -414,7 +414,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -455,7 +455,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -496,7 +496,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -537,7 +537,7 @@
               "port": 7443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -578,7 +578,7 @@
               "port": 444,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -619,7 +619,7 @@
               "port": 5443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -665,7 +665,7 @@
               "port": 9445,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -706,7 +706,7 @@
               "port": 9446,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -747,7 +747,7 @@
               "port": 9442,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -788,7 +788,7 @@
               "port": 9443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -829,7 +829,7 @@
               "port": 9444,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -870,7 +870,7 @@
               "port": 9447,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -911,7 +911,7 @@
               "port": 9441,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -952,7 +952,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -1014,7 +1014,7 @@
               "port": 8443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -1092,10 +1092,10 @@
         "connectivity": ""
       },
       "subjectSelector": [
-        "proxy-a1",
-        "proxy-a2",
-        "proxy-a3",
-        "proxy-a4",
+        "vpn-1",
+        "vpn-2",
+        "vpn-3",
+        "vpn-4",
         "proxy",
         "proxy-2",
         "proxy-3",
@@ -1371,11 +1371,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "31.56.185.24",
-              "port": 47010,
+              "address": "nids1.mcufa.pro",
+              "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -1388,7 +1388,7 @@
           "tcpSettings": {},
           "security": "reality",
           "realitySettings": {
-            "serverName": "on.mcufa.pro",
+            "serverName": "nids1.mcufa.pro",
             "publicKey": "-P8DgKISSG4jnLuj6ihZDqZs1_zt-juBrhVhTylHiAo",
             "fingerprint": "firefox"
           },
@@ -1416,7 +1416,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -1457,7 +1457,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -1498,7 +1498,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -1692,7 +1692,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -1733,7 +1733,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -1774,7 +1774,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -1815,7 +1815,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -1856,7 +1856,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -2787,7 +2787,7 @@
         "proxy-9"
       ]
     },
-    "remarks": "⚡ 🇪🇺 Авто выбор для ии"
+    "remarks": "⚡🇪🇺Авто выбор для ии"
   },
   {
     "dns": {
@@ -2885,7 +2885,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -2928,7 +2928,7 @@
           "network": "hysteria",
           "hysteriaSettings": {
             "version": 2,
-            "auth": "af5171a0-0b20-4aea-adcd-f13e8217ae28"
+            "auth": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375"
           },
           "security": "tls",
           "tlsSettings": {
@@ -2963,7 +2963,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3004,7 +3004,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3045,7 +3045,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3086,7 +3086,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3127,7 +3127,7 @@
               "port": 7443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3168,7 +3168,7 @@
               "port": 444,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3209,7 +3209,7 @@
               "port": 5443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -3255,7 +3255,7 @@
               "port": 9445,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3296,7 +3296,7 @@
               "port": 9446,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3337,7 +3337,7 @@
               "port": 9442,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3378,7 +3378,7 @@
               "port": 9443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3419,7 +3419,7 @@
               "port": 9444,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3460,7 +3460,7 @@
               "port": 9447,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3501,7 +3501,7 @@
               "port": 9441,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3542,7 +3542,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -3604,7 +3604,7 @@
               "port": 8443,
               "users": [
                 {
-                  "id": "af5171a0-0b20-4aea-adcd-f13e8217ae28",
+                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
