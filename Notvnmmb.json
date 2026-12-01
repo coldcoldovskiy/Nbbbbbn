@@ -1582,364 +1582,6 @@
     "remarks": "🇪🇺⚡️Авто-выбор VPN"
   },
   {
-    "dns": {
-      "servers": [
-        "1.1.1.1",
-        "1.0.0.1"
-      ],
-      "queryStrategy": "UseIP"
-    },
-    "routing": {
-      "rules": [
-        {
-          "type": "field",
-          "protocol": [
-            "bittorrent"
-          ],
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "domain": [
-            "max.ru",
-            "geosite:category-ru"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "ip": [
-            "geoip:ru"
-          ],
-          "type": "field",
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "network": "tcp,udp",
-          "balancerTag": "Super_Balancer"
-        }
-      ],
-      "balancers": [
-        {
-          "tag": "Super_Balancer",
-          "selector": [
-            "proxy"
-          ],
-          "strategy": {
-            "type": "leastLoad",
-            "settings": {
-              "maxRTT": "1s",
-              "expected": 2,
-              "baselines": [
-                "1s"
-              ],
-              "tolerance": 0.01
-            }
-          },
-          "fallbackTag": "direct"
-        }
-      ],
-      "domainMatcher": "hybrid",
-      "domainStrategy": "IPIfNonMatch"
-    },
-    "inbounds": [
-      {
-        "tag": "socks",
-        "port": 10808,
-        "listen": "127.0.0.1",
-        "protocol": "socks",
-        "settings": {
-          "udp": true,
-          "auth": "noauth"
-        },
-        "sniffing": {
-          "enabled": true,
-          "routeOnly": false,
-          "destOverride": [
-            "http",
-            "tls",
-            "quic"
-          ]
-        }
-      },
-      {
-        "tag": "http",
-        "port": 10809,
-        "listen": "127.0.0.1",
-        "protocol": "http",
-        "settings": {
-          "allowTransparent": false
-        },
-        "sniffing": {
-          "enabled": true,
-          "routeOnly": false,
-          "destOverride": [
-            "http",
-            "tls",
-            "quic"
-          ]
-        }
-      }
-    ],
-    "outbounds": [
-      {
-        "tag": "proxy",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "obger1.mcufa.pro",
-              "port": 443,
-              "users": [
-                {
-                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "tcpSettings": {},
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "obger1.mcufa.pro",
-            "publicKey": "-P8DgKISSG4jnLuj6ihZDqZs1_zt-juBrhVhTylHiAo",
-            "fingerprint": "firefox"
-          },
-          "finalmask": {
-            "tcp": [
-              {
-                "type": "fragment",
-                "settings": {
-                  "length": "10-20",
-                  "packets": "tlshello",
-                  "interval": "10-20"
-                }
-              }
-            ]
-          }
-        }
-      },
-      {
-        "tag": "proxy-2",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "obger2.mcufa.pro",
-              "port": 443,
-              "users": [
-                {
-                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "tcpSettings": {},
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "obger2.mcufa.pro",
-            "publicKey": "-P8DgKISSG4jnLuj6ihZDqZs1_zt-juBrhVhTylHiAo",
-            "fingerprint": "firefox"
-          },
-          "finalmask": {
-            "tcp": [
-              {
-                "type": "fragment",
-                "settings": {
-                  "length": "10-20",
-                  "packets": "tlshello",
-                  "interval": "10-20"
-                }
-              }
-            ]
-          }
-        }
-      },
-      {
-        "tag": "proxy-3",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "obger3.mcufa.pro",
-              "port": 443,
-              "users": [
-                {
-                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "tcpSettings": {},
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "obger3.mcufa.pro",
-            "publicKey": "-P8DgKISSG4jnLuj6ihZDqZs1_zt-juBrhVhTylHiAo",
-            "fingerprint": "firefox"
-          },
-          "finalmask": {
-            "tcp": [
-              {
-                "type": "fragment",
-                "settings": {
-                  "length": "10-20",
-                  "packets": "tlshello",
-                  "interval": "10-20"
-                }
-              }
-            ]
-          }
-        }
-      },
-      {
-        "tag": "proxy-4",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "obger4.mcufa.pro",
-              "port": 443,
-              "users": [
-                {
-                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "tcpSettings": {},
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "obger4.mcufa.pro",
-            "publicKey": "-P8DgKISSG4jnLuj6ihZDqZs1_zt-juBrhVhTylHiAo",
-            "fingerprint": "firefox"
-          },
-          "finalmask": {
-            "tcp": [
-              {
-                "type": "fragment",
-                "settings": {
-                  "length": "10-20",
-                  "packets": "tlshello",
-                  "interval": "10-20"
-                }
-              }
-            ]
-          }
-        }
-      },
-      {
-        "tag": "proxy-5",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "obger5.mcufa.pro",
-              "port": 443,
-              "users": [
-                {
-                  "id": "3b6d10de-c33e-4f37-b5ba-4d202c1d0375",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "tcpSettings": {},
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "obger5.mcufa.pro",
-            "publicKey": "-P8DgKISSG4jnLuj6ihZDqZs1_zt-juBrhVhTylHiAo",
-            "fingerprint": "firefox"
-          },
-          "finalmask": {
-            "tcp": [
-              {
-                "type": "fragment",
-                "settings": {
-                  "length": "10-20",
-                  "packets": "tlshello",
-                  "interval": "10-20"
-                }
-              }
-            ]
-          }
-        }
-      },
-      {
-        "tag": "direct",
-        "protocol": "freedom"
-      },
-      {
-        "tag": "block",
-        "protocol": "blackhole"
-      },
-      {
-        "tag": "dns-out",
-        "protocol": "dns"
-      },
-      {
-        "tag": "FRAGMENT",
-        "protocol": "freedom",
-        "settings": {
-          "fragment": {
-            "length": "1-1",
-            "packets": "tlshello",
-            "interval": "0"
-          }
-        },
-        "streamSettings": {
-          "sockopt": {
-            "customSockopt": [
-              {
-                "opt": "1",
-                "type": "int",
-                "value": "1"
-              }
-            ],
-            "tcpUserTimeout": 10000,
-            "tcpKeepAliveIdle": 300,
-            "tcpKeepAliveInterval": 60
-          }
-        }
-      }
-    ],
-    "burstObservatory": {
-      "pingConfig": {
-        "timeout": "3s",
-        "interval": "1m",
-        "sampling": 1,
-        "destination": "https://cp.cloudflare.com/generate_204",
-        "connectivity": ""
-      },
-      "subjectSelector": [
-        "proxy"
-      ]
-    },
-    "remarks": "🇳🇱⚡️Авто-выбор Нидерланды"
-  },
-  {
     "log": {
       "loglevel": "error"
     },
@@ -5382,6 +5024,167 @@
         }
       },
       {
+        "tag": "fb8-0-sk",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "178.248.232.105",
+              "port": 56443,
+              "users": [
+                {
+                  "id": "32cb0a37-935d-4467-aafd-de163c31c24a",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "rutube.ru",
+            "publicKey": "UoWXZIbLDIDA1opu4ekUYLNWgci5gLgghMJ07ApYTGo",
+            "shortId": "228c1a2e913d1f05",
+            "fingerprint": "qq",
+            "spiderX": "/"
+          }
+        }
+      },
+      {
+        "tag": "fb8-1-te",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "sdfgsdfbvc.floatingcars.net",
+              "port": 443,
+              "users": [
+                {
+                  "id": "cf16bc7a-b75f-4848-9dc5-be5687cf31b3",
+                  "encryption": "none"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "xhttp",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "sdfgsdfbvc.floatingcars.net",
+            "fingerprint": "firefox",
+            "alpn": [
+              "h2"
+            ]
+          },
+          "xhttpSettings": {
+            "path": "/video/v4/segments.ts",
+            "host": "sdfgsdfbvc.floatingcars.net",
+            "mode": "packet-up"
+          }
+        }
+      },
+      {
+        "tag": "fb8-2-te",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "ihcbs1.luxusvpn.app",
+              "port": 443,
+              "users": [
+                {
+                  "id": "cf16bc7a-b75f-4848-9dc5-be5687cf31b3",
+                  "encryption": "none"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "xhttp",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "ihcbs1.luxusvpn.app",
+            "fingerprint": "firefox",
+            "alpn": [
+              "h2",
+              "http/1.1"
+            ]
+          },
+          "xhttpSettings": {
+            "path": "/media/live",
+            "host": "ihcbs1.luxusvpn.app",
+            "mode": "packet-up"
+          }
+        }
+      },
+      {
+        "tag": "fb8-3-te",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "ghfndfyh.floatingcars.net",
+              "port": 443,
+              "users": [
+                {
+                  "id": "cf16bc7a-b75f-4848-9dc5-be5687cf31b3",
+                  "encryption": "none"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "xhttp",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "ghfndfyh.floatingcars.net",
+            "fingerprint": "firefox",
+            "alpn": [
+              "h2"
+            ]
+          },
+          "xhttpSettings": {
+            "path": "/video/v4/segments.ts",
+            "host": "ghfndfyh.floatingcars.net",
+            "mode": "packet-up"
+          }
+        }
+      },
+      {
+        "tag": "fb8-4-te",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "83.166.237.87",
+              "port": 443,
+              "users": [
+                {
+                  "id": "cf16bc7a-b75f-4848-9dc5-be5687cf31b3",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "yandex.ru",
+            "publicKey": "PL09r78ubjFaOILv5x6HPsCZeTdwhlRb3tuDY5vASwQ",
+            "fingerprint": "firefox"
+          }
+        }
+      },
+      {
         "tag": "direct",
         "protocol": "freedom",
         "settings": {
@@ -5459,7 +5262,12 @@
             "proxy-2",
             "proxy-3",
             "proxy-4",
-            "proxy-5"
+            "proxy-5",
+            "fb8-0-sk",
+            "fb8-1-te",
+            "fb8-2-te",
+            "fb8-3-te",
+            "fb8-4-te"
           ],
           "strategy": {
             "type": "leastPing"
@@ -5509,7 +5317,12 @@
         "proxy-2",
         "proxy-3",
         "proxy-4",
-        "proxy-5"
+        "proxy-5",
+        "fb8-0-sk",
+        "fb8-1-te",
+        "fb8-2-te",
+        "fb8-3-te",
+        "fb8-4-te"
       ]
     },
     "remarks": "⚡🇷🇺Авто выбор LTE Россия"
